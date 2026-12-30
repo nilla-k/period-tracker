@@ -4,14 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -20,17 +18,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.rhythm.ui.component.Header
 import com.example.rhythm.ui.component.PrimaryButton
 import com.example.rhythm.ui.component.SecondaryButton
+import com.example.rhythm.ui.component.TextLogo
 import com.example.rhythm.ui.theme.PrimaryBerry
 import com.example.rhythm.ui.theme.RhythmTheme
 import com.example.rhythm.ui.theme.TextSecondary
@@ -91,7 +87,11 @@ enum class AppDestinations(
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.padding(10.dp)) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+        modifier = modifier.padding(10.dp)
+    ) {
+        TextLogo()
         Header(
             "Today",
             "Tue, Apr 28",
