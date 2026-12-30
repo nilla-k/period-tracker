@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.rhythm.ui.component.HeaderWithLogo
+import com.example.rhythm.ui.component.TextBodyPrimary
 
 @Composable
 fun HistoryScreen(modifier: Modifier = Modifier) {
@@ -18,6 +19,7 @@ fun HistoryScreen(modifier: Modifier = Modifier) {
             "History",
             "Your patterns"
         )
+        TextBodyPrimary("Here you will see cycle history and things and such.")
     }
 }
 
