@@ -20,7 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import com.example.rhythm.ui.theme.PrimaryBerry
 import com.example.rhythm.ui.theme.RhythmTheme
+import com.example.rhythm.ui.theme.TextSecondary
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,12 +44,13 @@ fun RhythmApp() {
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             AppDestinations.entries.forEach {
+                val selected = it === currentDestination
                 item(
                     icon = {
                         Icon(
                             painterResource(it.icon),
                             contentDescription = it.label,
-                            tint = Color.Unspecified
+                            tint = if (selected) PrimaryBerry else TextSecondary
                         )
                     },
                     label = { Text(it.label) },

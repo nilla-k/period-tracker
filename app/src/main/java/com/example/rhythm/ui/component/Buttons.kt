@@ -10,6 +10,7 @@ import androidx.compose.ui.tooling.preview.Preview
 fun PrimaryButton(text: String, onClickAction: () -> Unit, modifier: Modifier = Modifier) {
     Button(
         onClick = onClickAction,
+        modifier
     ) {
         Text(text)
     }
