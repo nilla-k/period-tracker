@@ -1,11 +1,14 @@
 package com.example.rhythm
 
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,11 +30,15 @@ import com.example.rhythm.ui.component.Header
 import com.example.rhythm.ui.component.PrimaryButton
 import com.example.rhythm.ui.component.SecondaryButton
 import com.example.rhythm.ui.component.TextLogo
+import com.example.rhythm.ui.history.HistoryScreen
+import com.example.rhythm.ui.settings.SettingsScreen
 import com.example.rhythm.ui.theme.PrimaryBerry
 import com.example.rhythm.ui.theme.RhythmTheme
 import com.example.rhythm.ui.theme.TextSecondary
+import com.example.rhythm.ui.today.TodayScreen
 
 class MainActivity : ComponentActivity() {
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -43,6 +50,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @PreviewScreenSizes
 @Composable
 fun RhythmApp() {
@@ -68,10 +76,15 @@ fun RhythmApp() {
         }
     ) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
+            val modifier: Modifier = Modifier
+                .padding(innerPadding)
+                .padding(10.dp)
+                .consumeWindowInsets(innerPadding)
+            when (currentDestination) {
+                AppDestinations.TODAY -> TodayScreen(modifier)
+                AppDestinations.HISTORY -> HistoryScreen(modifier)
+                AppDestinations.SETTINGS -> SettingsScreen(modifier)
+            }
         }
     }
 }
