@@ -102,7 +102,7 @@ enum class AppDestinations(
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.spacedBy(5.dp),
-        modifier = modifier.padding(10.dp)
+        modifier = modifier.padding(15.dp)
     ) {
         TextLogo()
         Header(
