@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.rhythm.ui.component.Header
 import com.example.rhythm.ui.component.PrimaryButton
 import com.example.rhythm.ui.component.SecondaryButton
 import com.example.rhythm.ui.theme.PrimaryBerry
@@ -91,6 +92,13 @@ enum class AppDestinations(
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Column(modifier = modifier.padding(10.dp)) {
+        Header(
+            "Today",
+            "Tue, Apr 28",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(0.dp, 0.dp,5.dp, 0.dp)
+        )
         Text(
             text = "Hello $name!"
         )
