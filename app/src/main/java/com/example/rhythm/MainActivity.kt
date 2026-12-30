@@ -4,7 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -16,11 +19,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
+import androidx.compose.ui.unit.dp
+import com.example.rhythm.ui.component.Header
+import com.example.rhythm.ui.component.PrimaryButton
+import com.example.rhythm.ui.component.SecondaryButton
+import com.example.rhythm.ui.component.TextLogo
+import com.example.rhythm.ui.theme.PrimaryBerry
 import com.example.rhythm.ui.theme.RhythmTheme
+import com.example.rhythm.ui.theme.TextSecondary
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,12 +51,13 @@ fun RhythmApp() {
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             AppDestinations.entries.forEach {
+                val selected = it === currentDestination
                 item(
                     icon = {
                         Icon(
                             painterResource(it.icon),
                             contentDescription = it.label,
-                            tint = Color.Unspecified
+                            tint = if (selected) PrimaryBerry else TextSecondary
                         )
                     },
                     label = { Text(it.label) },
@@ -77,10 +87,33 @@ enum class AppDestinations(
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+    Column(
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+        modifier = modifier.padding(10.dp)
+    ) {
+        TextLogo()
+        Header(
+            "Today",
+            "Tue, Apr 28",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(0.dp, 0.dp,5.dp, 0.dp)
+        )
+        Text(
+            text = "Hello $name!"
+        )
+        PrimaryButton(
+            "Hello",
+            {},
+            iconVector = R.drawable.ic_plus,
+            modifier = Modifier.fillMaxWidth()
+        )
+        SecondaryButton(
+            "Goodbye",
+            {},
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
 }
 
 @Preview(showBackground = true)
