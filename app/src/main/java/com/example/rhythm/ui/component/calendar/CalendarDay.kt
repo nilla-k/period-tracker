@@ -1,8 +1,10 @@
 package com.example.rhythm.ui.component.calendar
 
+import android.service.autofill.OnClickAction
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -75,11 +77,17 @@ enum class CalendarDayType(
 }
 
 @Composable
-fun CalendarDay(type: CalendarDayType, text: String, modifier: Modifier = Modifier) {
+fun CalendarDay(
+    type: CalendarDayType,
+    text: String,
+    onClickAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Box(
         modifier = modifier
             .padding(8.dp, 4.dp)
             .clip(RoundedCornerShape(percent = 50))
+            .clickable(true, onClick = onClickAction)
             .background(type.fillColor)
             .then(
                 if (type == CalendarDayType.ESTIMATED_PERIOD) {

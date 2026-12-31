@@ -18,8 +18,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -77,9 +75,9 @@ fun CalendarDates() {
         ) {
             for (date in firstRowDates) {
                 if (date == "") {
-                    CalendarDay(CalendarDayType.NORMAL, date, Modifier.weight(1f))
+                    CalendarDay(CalendarDayType.NORMAL, date, { }, Modifier.weight(1f))
                 } else {
-                    CalendarDay(CalendarDayType.entries.random(), date, Modifier.weight(1f))
+                    CalendarDay(CalendarDayType.entries.random(), date, { }, Modifier.weight(1f))
                 }
             }
         }
@@ -88,7 +86,7 @@ fun CalendarDates() {
             horizontalArrangement = Arrangement.SpaceAround
         ) {
             for (date in secondRowDates) {
-                CalendarDay(CalendarDayType.entries.random(), date, Modifier.weight(1f))
+                CalendarDay(CalendarDayType.entries.random(), date, { }, Modifier.weight(1f))
             }
         }
         Row(
@@ -96,7 +94,7 @@ fun CalendarDates() {
             horizontalArrangement = Arrangement.SpaceAround
         ) {
             for (date in thirdRowDates) {
-                CalendarDay(CalendarDayType.entries.random(), date, Modifier.weight(1f))
+                CalendarDay(CalendarDayType.entries.random(), date, { }, Modifier.weight(1f))
             }
         }
         Row(
@@ -104,7 +102,7 @@ fun CalendarDates() {
             horizontalArrangement = Arrangement.SpaceAround
         ) {
             for (date in fourthRowDates) {
-                CalendarDay(CalendarDayType.entries.random(), date, Modifier.weight(1f))
+                CalendarDay(CalendarDayType.entries.random(), date, { }, Modifier.weight(1f))
             }
         }
         Row(
@@ -113,9 +111,9 @@ fun CalendarDates() {
         ) {
             for (date in fifthRowDates) {
                 if (date == "") {
-                    CalendarDay(CalendarDayType.NORMAL, date, Modifier.weight(1f))
+                    CalendarDay(CalendarDayType.NORMAL, date, { }, Modifier.weight(1f))
                 } else {
-                    CalendarDay(CalendarDayType.entries.random(), date, Modifier.weight(1f))
+                    CalendarDay(CalendarDayType.entries.random(), date, { }, Modifier.weight(1f))
                 }
             }
         }
