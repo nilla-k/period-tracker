@@ -9,6 +9,7 @@ val CardBackground = Color(0xFFFFFDF9)
 val Border = Color(0xFFE8DDD9)
 val TextPrimary = Color(0xFF2D2029)
 val TextSecondary = Color(0xFF6D5965)
+val EmptyColor = Color(0x00000000)
 
 // Brand & Controls
 
@@ -27,6 +28,7 @@ val PredictedDayOutline = Color(0xFFBA7393)
 val MutedDate = Color(0xFF8A7580)
 val TodayMarker = Color(0xFFE0E0E0)
 val ChartPrimary = Color(0xFFD6A4BA)
+val CalendarControls = Color(0xFFF3EBE9)
 
 
 // TODO: Remove template defaults

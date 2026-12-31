@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.rhythm.ui.component.calendar.Calendar
 import com.example.rhythm.ui.component.HeaderWithLogo
 import com.example.rhythm.ui.component.TextBodyPrimary
 import java.time.LocalDate
@@ -30,6 +31,7 @@ val dateString: String = date.format(dateFormat)
             dateString
         )
         TextBodyPrimary("Here you will see calendar and log period.")
+        Calendar()
     }
 }
 
