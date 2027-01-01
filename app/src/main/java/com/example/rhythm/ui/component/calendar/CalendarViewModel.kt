@@ -98,7 +98,9 @@ class CalendarViewModel {
                 CalendarDayData(
                     day.toString(),
                     CalendarDayType.entries.filter {
-                        it != CalendarDayType.MUTED_DAY && it != CalendarDayType.TODAY
+                        it != CalendarDayType.MUTED_DAY &&
+                        it != CalendarDayType.TODAY &&
+                        it != CalendarDayType.SELECTED_DAY
                     }.random()
                 )
             }

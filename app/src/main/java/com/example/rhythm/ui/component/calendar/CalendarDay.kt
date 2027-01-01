@@ -81,13 +81,14 @@ fun CalendarDay(
     type: CalendarDayType,
     text: String,
     onClickAction: () -> Unit,
+    clickable: Boolean,
     modifier: Modifier = Modifier
 ) {
     Box(
         modifier = modifier
             .padding(8.dp, 4.dp)
             .clip(RoundedCornerShape(percent = 50))
-            .clickable(true, onClick = onClickAction)
+            .clickable(clickable, onClick = onClickAction)
             .background(type.fillColor)
             .then(
                 if (type == CalendarDayType.ESTIMATED_PERIOD) {
