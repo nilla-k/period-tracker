@@ -14,8 +14,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,19 +23,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.rhythm.R
 import com.example.rhythm.ui.theme.Border
 import com.example.rhythm.ui.theme.CardBackground
 import com.example.rhythm.ui.theme.PredictedDay
 import com.example.rhythm.ui.theme.PrimaryBerry
 import com.example.rhythm.ui.theme.RhythmTheme
-import com.example.rhythm.ui.theme.TextSecondary
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
@@ -137,44 +132,6 @@ fun Modifier.dashedBorder(
             )
         )
     )
-}
-
-@Composable
-fun CalendarHeader(
-    title: String,
-    onRightArrowClick: () -> Unit,
-    onLeftArrowClick: () -> Unit,
-    ) {
-    Row(
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth().padding(0.dp, 8.dp, 0.dp, 20.dp)
-    ) {
-        Text(
-            title,
-            fontSize = 34.sp,
-            style = MaterialTheme.typography.titleLarge
-        )
-        Row(
-            verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(18.dp)
-        ) {
-            CalendarPageButton(onClick = onLeftArrowClick) {
-                Icon(
-                    painterResource(R.drawable.ic_arrow_left),
-                    contentDescription = "Previous month",
-                    tint = TextSecondary
-                )
-            }
-            CalendarPageButton(onClick = onRightArrowClick) {
-                Icon(
-                    painterResource(R.drawable.ic_arrow_right),
-                    contentDescription = "Previous month",
-                    tint = TextSecondary
-                )
-            }
-        }
-    }
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
