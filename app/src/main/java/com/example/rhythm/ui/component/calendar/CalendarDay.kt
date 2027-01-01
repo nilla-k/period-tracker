@@ -1,6 +1,5 @@
 package com.example.rhythm.ui.component.calendar
 
-import android.service.autofill.OnClickAction
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.rhythm.ui.theme.CardBackground
+import com.example.rhythm.ui.theme.DeepPlum
 import com.example.rhythm.ui.theme.EmptyColor
 import com.example.rhythm.ui.theme.LoggedDay
 import com.example.rhythm.ui.theme.MutedDate
@@ -56,7 +56,7 @@ enum class CalendarDayType(
         fontWeight = FontWeight.Bold
     ),
     TODAY(
-        fillColor = TodayMarker,
+        fillColor = DeepPlum,
         border = BorderStroke(0.dp, EmptyColor),
         fontColor = CardBackground,
         fontWeight = FontWeight.Bold

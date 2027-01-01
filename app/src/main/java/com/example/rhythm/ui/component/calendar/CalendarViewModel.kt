@@ -5,6 +5,7 @@ import androidx.annotation.RequiresApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.time.LocalDate
+import java.time.Month
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.temporal.WeekFields
@@ -48,13 +49,8 @@ class CalendarViewModel {
         val firstDayOfWeek = WeekFields.of(Locale.getDefault()).firstDayOfWeek
         val leadingBlanks = (month.atDay(1).dayOfWeek.value - firstDayOfWeek.value + 7) % 7
 
-        val currentMonthDays = (1..month.lengthOfMonth()).map { it.toString() }
-        val currentMonthData = currentMonthDays.map {
-            CalendarDayData(
-                it,
-                CalendarDayType.entries.filter { it != CalendarDayType.MUTED_DAY }.random() // TODO: Replace with real logic
-            )
-        }
+        val currentMonthDays = (1..month.lengthOfMonth()).map { it }
+        val currentMonthData = applyDayTypes(currentMonthDays, month.month)
 
         val previousMonthLength = month.minusMonths(1).lengthOfMonth()
         val previousMonthDays = ((previousMonthLength - leadingBlanks + 1)..previousMonthLength).map { it.toString() }
@@ -84,5 +80,25 @@ class CalendarViewModel {
     private fun getMonthTitle(date: LocalDate): String {
         val formatter = DateTimeFormatter.ofPattern("MMMM uuuu", Locale.ENGLISH)
         return date.format(formatter)
+    }
+
+    //TODO: Apply correct types when logic is implemented
+    private fun applyDayTypes(days: List<Int>, month: Month): List<CalendarDayData> {
+        val today = LocalDate.now()
+        return days.map { day ->
+            if (month == today.month && today.dayOfMonth == day) {
+                CalendarDayData(
+                    day.toString(),
+                    CalendarDayType.TODAY
+                )
+            } else {
+                CalendarDayData(
+                    day.toString(),
+                    CalendarDayType.entries.filter {
+                        it != CalendarDayType.MUTED_DAY && it != CalendarDayType.TODAY
+                    }.random()
+                )
+            }
+        }
     }
 }
