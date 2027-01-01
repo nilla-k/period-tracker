@@ -13,7 +13,8 @@ import java.util.Locale
 
 data class CalendarMonthDisplay(
     val title: String,
-    val dateRows: List<CalendarRowData>
+    val dateRows: List<CalendarRowData>,
+    val month: Month
 )
 
 data class CalendarRowData(
@@ -27,6 +28,7 @@ data class CalendarDayData(
 
 @RequiresApi(Build.VERSION_CODES.O)
 class CalendarViewModel {
+    val today: LocalDate = LocalDate.now()
     val daysOfWeek: List<String> = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
     private var currentMonth = YearMonth.now()
     private val _monthData = MutableStateFlow(buildDisplay(currentMonth))
@@ -34,15 +36,17 @@ class CalendarViewModel {
 
     fun showNextMonth() = show(currentMonth.plusMonths(1))
     fun showPreviousMonth() = show(currentMonth.minusMonths(1))
+    fun showTodayMonth() = show(YearMonth.now())
 
-    private fun show(month: YearMonth) {
-        currentMonth = month
-        _monthData.value = buildDisplay(month)
+    private fun show(yearMonth: YearMonth) {
+        currentMonth = yearMonth
+        _monthData.value = buildDisplay(yearMonth)
     }
 
-    private fun buildDisplay(month: YearMonth) = CalendarMonthDisplay(
-        title = getMonthTitle(month.atDay(1)),
-        dateRows = getMonthData(month)
+    private fun buildDisplay(yearMonth: YearMonth) = CalendarMonthDisplay(
+        title = getMonthTitle(yearMonth.atDay(1)),
+        dateRows = getMonthData(yearMonth),
+        month = yearMonth.month
     )
 
     private fun getMonthData(month: YearMonth): List<CalendarRowData> {
@@ -84,7 +88,6 @@ class CalendarViewModel {
 
     //TODO: Apply correct types when logic is implemented
     private fun applyDayTypes(days: List<Int>, month: Month): List<CalendarDayData> {
-        val today = LocalDate.now()
         return days.map { day ->
             if (month == today.month && today.dayOfMonth == day) {
                 CalendarDayData(

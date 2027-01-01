@@ -5,9 +5,13 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -17,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -29,6 +34,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.rhythm.R
 import com.example.rhythm.ui.theme.Border
 import com.example.rhythm.ui.theme.CardBackground
+import com.example.rhythm.ui.theme.PredictedDay
+import com.example.rhythm.ui.theme.PrimaryBerry
 import com.example.rhythm.ui.theme.RhythmTheme
 import com.example.rhythm.ui.theme.TextSecondary
 
@@ -56,6 +63,25 @@ fun Calendar(viewModel: CalendarViewModel, modifier: Modifier = Modifier) {
             CalendarLegend(
                 Modifier.padding(0.dp, 18.dp, 0.dp, 0.dp)
             )
+            if (monthData.month != viewModel.today.month) {
+                Button(
+                    { viewModel.showTodayMonth() },
+                    colors = ButtonDefaults.buttonColors().copy(
+                        containerColor = PredictedDay
+                    ),
+                    contentPadding = PaddingValues(14.dp, 0.dp),
+                    modifier = Modifier
+                        .align(Alignment.End)
+                        .clip(RoundedCornerShape(24.dp))
+                        .padding(0.dp, 6.dp, 0.dp, 0.dp)
+                ) {
+                    Text(
+                        "Back to today",
+                        color = PrimaryBerry,
+                        fontSize = 12.sp
+                    )
+                }
+            }
         }
     }
 }
