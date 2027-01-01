@@ -30,16 +30,16 @@ data class CalendarDayData(
 class CalendarViewModel {
     val today: LocalDate = LocalDate.now()
     val daysOfWeek: List<String> = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-    private var currentMonth = YearMonth.now()
-    private val _monthData = MutableStateFlow(buildDisplay(currentMonth))
+    private var activeMonth = YearMonth.now()
+    private val _monthData = MutableStateFlow(buildDisplay(activeMonth))
     val monthData = _monthData.asStateFlow()
 
-    fun showNextMonth() = show(currentMonth.plusMonths(1))
-    fun showPreviousMonth() = show(currentMonth.minusMonths(1))
+    fun showNextMonth() = show(activeMonth.plusMonths(1))
+    fun showPreviousMonth() = show(activeMonth.minusMonths(1))
     fun showTodayMonth() = show(YearMonth.now())
 
     private fun show(yearMonth: YearMonth) {
-        currentMonth = yearMonth
+        activeMonth = yearMonth
         _monthData.value = buildDisplay(yearMonth)
     }
 
